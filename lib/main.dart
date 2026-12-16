@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
+import 'screens/inventario_screen.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Cargo los datos de fechas en español antes de usar DateFormat con 'es_ES'
@@ -31,9 +33,7 @@ class InformesApp extends StatelessWidget {
       ],
       supportedLocales: const [Locale('es', 'ES')],
       locale: const Locale('es', 'ES'),
-      home: const Scaffold(
-        body: Center(child: Text('Informes UT5')),
-      ),
+      home: const InventarioScreen(),
     );
   }
 }
