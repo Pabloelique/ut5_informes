@@ -19,3 +19,25 @@ String textoFiltro(String? categoria, bool soloStockBajo) {
   final stock = soloStockBajo ? 'sí' : 'no';
   return 'Filtro aplicado: categoría $cat · solo stock bajo: $stock';
 }
+
+/// Datos del cuadro de resumen del informe de inventario.
+class ResumenInventario {
+  final int numProductos;
+  final int unidades;
+  final int numStockBajo;
+  final double valorTotal;
+
+  ResumenInventario._(this.numProductos, this.unidades, this.numStockBajo, this.valorTotal);
+
+  factory ResumenInventario.de(List<Product> lista) {
+    var unidades = 0;
+    var bajos = 0;
+    var valor = 0.0;
+    for (final p in lista) {
+      unidades += p.stock;
+      if (p.stockBajo) bajos++;
+      valor += p.valorStock;
+    }
+    return ResumenInventario._(lista.length, unidades, bajos, valor);
+  }
+}

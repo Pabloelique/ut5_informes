@@ -46,7 +46,7 @@ class InventarioReport {
           else
             _tabla(),
           pw.SizedBox(height: 16),
-          pw.Text('Resumen (pendiente)'),
+          _resumen(ResumenInventario.de(productos)),
         ],
       ),
     );
@@ -86,7 +86,7 @@ class InventarioReport {
   pw.Widget _tabla() {
     return pw.TableHelper.fromTextArray(
       headerCount: 1,
-      headers: ['Código', 'Producto', 'Categoría', 'Stock', 'Mínimo', 'Precio'],
+      headers: ['Código', 'Producto', 'Categoría', 'Stock', 'Mínimo', 'Precio', 'Valor'],
       data: productos
           .map((p) => [
                 p.codigo,
@@ -95,8 +95,33 @@ class InventarioReport {
                 p.stock.toString(),
                 p.stockMinimo.toString(),
                 p.precioUnitario.toString(),
+                p.valorStock.toStringAsFixed(2),
               ])
           .toList(),
+    );
+  }
+
+  pw.Widget _resumen(ResumenInventario r) {
+    pw.Widget fila(String texto, String valor) => pw.Row(
+          mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+          children: [pw.Text(texto), pw.Text(valor, style: pw.TextStyle(fontWeight: pw.FontWeight.bold))],
+        );
+
+    return pw.Container(
+      width: 260,
+      padding: const pw.EdgeInsets.all(10),
+      decoration: pw.BoxDecoration(border: pw.Border.all()),
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          pw.Text('Resumen', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12)),
+          pw.SizedBox(height: 6),
+          fila('Número de productos', '${r.numProductos}'),
+          fila('Unidades totales', '${r.unidades}'),
+          fila('Productos con stock bajo', '${r.numStockBajo}'),
+          fila('Valor total del inventario', formatoMoneda.format(r.valorTotal)),
+        ],
+      ),
     );
   }
 }
