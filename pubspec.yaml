@@ -1,0 +1,28 @@
+name: informes_ut5
+description: "UT5 Informes - Desarrollo de Interfaces (2º DAM). Módulo de informes PDF con Flutter."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  pdf: ^3.11.1
+  printing: ^5.13.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/   # Roboto-Regular.ttf y Roboto-Bold.ttf
+    - assets/data/    # ventas.json (actividad 2)
