@@ -105,7 +105,7 @@ class VentasReport extends ReportTemplate {
     return [
       // cabecera del grupo
       pw.Container(
-        width: double.infinity,
+        alignment: pw.Alignment.centerLeft, // con alignment ocupa todo el ancho
         padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 4),
         color: ReportTemplate.colorPrincipal,
         child: pw.Text(grupo.categoria,
