@@ -36,10 +36,64 @@ class VentasReport extends ReportTemplate {
 
     final resumen = SalesSummary.de(ventas);
     return [
+      _grafico(resumen),
+      pw.SizedBox(height: 18),
       for (final grupo in resumen.grupos) ..._grupo(grupo),
       pw.SizedBox(height: 8),
       _totales(resumen),
     ];
+  }
+
+  // ---------- gráfico ----------
+
+  pw.Widget _grafico(SalesSummary r) {
+    var categorias = r.grupos.map((g) => g.categoria).toList();
+    // Si solo hay una categoría el eje X tendría un único valor y el gráfico
+    // falla (no hay rango), así que le pongo un hueco vacío a cada lado.
+    final desplazamiento = categorias.length == 1 ? 1 : 0;
+    if (desplazamiento == 1) categorias = ['', categorias.first, ''];
+    final maximo = r.grupos.map((g) => g.importe).reduce((a, b) => a > b ? a : b);
+    // valores redondos para el eje Y (0, 500, 1.000...) en vez de los importes exactos
+    final escala = SalesSummary.escalaEjeY(maximo);
+
+    return pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Text('Importe por categoría (sin IVA)',
+            style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11)),
+        pw.SizedBox(height: 8),
+        pw.SizedBox(
+          height: 190,
+          child: pw.Chart(
+            grid: pw.CartesianGrid(
+              xAxis: pw.FixedAxis.fromStrings(
+                categorias,
+                marginStart: 40,
+                marginEnd: 40,
+                ticks: true,
+                textStyle: const pw.TextStyle(fontSize: 8.5),
+              ),
+              yAxis: pw.FixedAxis(
+                escala,
+                divisions: true,
+                format: (v) => formatoMoneda.format(v).replaceAll(',00', ''),
+                textStyle: const pw.TextStyle(fontSize: 8),
+              ),
+            ),
+            datasets: [
+              pw.BarDataSet(
+                color: ReportTemplate.colorPrincipal,
+                width: 34,
+                data: [
+                  for (var i = 0; i < r.grupos.length; i++)
+                    pw.PointChartValue((i + desplazamiento).toDouble(), r.grupos[i].importe),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 
   // ---------- grupos ----------
