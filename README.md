@@ -39,7 +39,7 @@ assets/
 ├── fonts/         Roboto-Regular.ttf, Roboto-Bold.ttf (tildes, ñ y €)
 └── data/          ventas.json
 test/              sales_summary_test.dart, widget_test.dart
-docs/              memorias de las dos actividades
+docs/              memoria de la UT5 (Word)
 entrega/           PDFs generados con la app
 ```
 
