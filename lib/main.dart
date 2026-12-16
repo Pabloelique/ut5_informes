@@ -3,7 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
-import 'screens/inventario_screen.dart';
+import 'data/asset_sales_repository.dart';
+import 'screens/menu_informes_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,7 +34,8 @@ class InformesApp extends StatelessWidget {
       ],
       supportedLocales: const [Locale('es', 'ES')],
       locale: const Locale('es', 'ES'),
-      home: const InventarioScreen(),
+      // Aquí es donde cambiaría AssetSalesRepository por el de la API real
+      home: MenuInformesScreen(repositorioVentas: AssetSalesRepository()),
     );
   }
 }
