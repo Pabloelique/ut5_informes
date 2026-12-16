@@ -3,15 +3,22 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../logic/inventario.dart';
 import '../models/product.dart';
 import '../utils/formatos.dart';
 import 'fuentes.dart';
 
 /// Informe de inventario (actividad 1).
 class InventarioReport {
-  final List<Product> productos;
+  final List<Product> productos; // ya vienen filtrados desde la pantalla
+  final String? categoria;
+  final bool soloStockBajo;
 
-  InventarioReport({required this.productos});
+  InventarioReport({
+    required this.productos,
+    this.categoria,
+    this.soloStockBajo = false,
+  });
 
   Future<Uint8List> generar(PdfPageFormat formato) async {
     final tema = await Fuentes.tema();
@@ -27,9 +34,17 @@ class InventarioReport {
         header: (context) => _cabecera(generado),
         footer: (context) => _pie(context),
         build: (context) => [
-          pw.Text('Filtro: todos los productos'),
+          pw.Text(textoFiltro(categoria, soloStockBajo)),
           pw.SizedBox(height: 10),
-          _tabla(),
+          // Si no hay productos pongo un mensaje en vez de una tabla vacía
+          if (productos.isEmpty)
+            pw.Container(
+              padding: const pw.EdgeInsets.all(12),
+              decoration: pw.BoxDecoration(border: pw.Border.all()),
+              child: pw.Text('Ningún producto cumple el filtro seleccionado.'),
+            )
+          else
+            _tabla(),
           pw.SizedBox(height: 16),
           pw.Text('Resumen (pendiente)'),
         ],
